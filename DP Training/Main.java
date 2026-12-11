@@ -3,62 +3,37 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
+        
         Scanner sc = new Scanner(System.in);
 
-        int n= sc.nextInt();
-        int w= sc.nextInt();
+        int n = sc.nextInt();
+        int budget = sc.nextInt();
 
-        int wt[] = new int[n];
-        int val[] = new int[n];
+        int price[] = new int[n];
+        int pages[] = new int[n];
 
-        for(int i=0; i< n; i++){
-            wt[i] = sc.nextInt();
-            val[i] = sc.nextInt();
+        for(int i = 0; i<n ; i++){
+            price[i] = sc.nextInt();
+            
         }
 
-        int maxProfit=0;
+        for(int i = 0; i<n ; i++){
+            pages[i] = sc.nextInt();
 
-        for(int i = 0; i< n ; i++){
-            maxProfit += val[i];
         }
 
-        int dp[][] = new int[n+1][maxProfit+1];
-
-        dp[0][0] = 0;
-
-        // first col
+        int dp[][] = new int[n+1][budget +1];
 
         for(int i=1; i<=n ; i++){
-            dp[i][0] = 0;
-        }
-
-        // first row
-
-        for(int i=1; i<= maxProfit ;i++){
-            dp[0][i] = 1_000_000_000;
-        }
-
-        for(int i=1; i<=n ;i++){
-            for(int j=1; j<= maxProfit ;j++){
-
-                if (val[i-1]<=j) {
-                    dp[i][j] = Math.min(wt[i-1] + dp[i-1][j- val[i-1]], dp[i-1][j]);
+            for(int j=1; j<=budget ;j++){
+                if (price[i-1] <= j) {
+                    dp[i][j] = Math.max(dp[i-1][j], pages[i-1] + dp[i-1][j-price[i-1]]);
                 }else{
                     dp[i][j] = dp[i-1][j];
                 }
             }
         }
 
-        int ans =0;
-
-        for( int j=maxProfit ; j>= 0 ; j-- ){
-            if (dp[n][j] <= w) {
-                ans = j ;
-                break;
-            }
-        }
-
-        System.out.println(ans);
-
+        System.out.println(dp[n][budget]);
     }
 }

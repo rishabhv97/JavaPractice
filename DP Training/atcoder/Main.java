@@ -5,38 +5,45 @@ public class Main {
    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int n = sc.nextInt();
-        int arr[][] = new int[n][3];
+        int N = sc.nextInt();
+        int M = sc.nextInt();
 
-        for(int i=0; i<n; i++){
-            for(int j=0; j<3; j++){
-                arr[i][j] = sc.nextInt();
+        int[][] edges = new int[M][2];
+
+        for(int i=0; i< M ; i++){
+            edges[i][0] = sc.nextInt();
+            edges[i][1] = sc.nextInt();
+        }
+
+        ArrayList<ArrayList<Integer>> adjList = new ArrayList<ArrayList<Integer>>(N);
+
+        for(int i= 0 ; i < N ; i++){
+            adjList.add(new ArrayList<Integer>());
+        }
+
+        for(int i=0; i < M ; i++){
+            int u = edges[i][0];
+            int v = edges[i][1];
+
+            u--;
+            v--;
+
+            adjList.get(u).add(v);
+            adjList.get(v).add(u);
+
+        }
+
+        for(int i =0 ; i < N ; i++){
+            Collections.sort(adjList.get(i));
+
+            System.out.print(adjList.get(i).size() + " ");
+
+            for(int j =0 ; j< adjList.get(i).size() ; j++){
+                System.out.print((adjList.get(i).get(j)+1) + " ");
             }
+
+            System.out.println();
         }
-
-        int dp[][] = new int[n][3];
-
-        // initialize
-        for(int i=0; i<3; i++){
-            dp[n-1][i] =arr[n-1][i];
-        }
-
-        for(int i=n-2; i>= 0; i--){
-            for(int j=0; j<3 ;j++){
-                dp[i][j] = arr[i][j] + Math.max(dp[i+1][(j+1)%3], dp[i+1][(j+2)%3]);
-            }
-        }
-
-        int ans=Integer.MIN_VALUE;
-
-        for(int i=0; i<3 ;i++){
-            ans = Math.max(ans, dp[0][i]);
-        }
-
-        System.out.println(ans);
-
-
-        
     }
 
 }
